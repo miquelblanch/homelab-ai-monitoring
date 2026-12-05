@@ -1,0 +1,28 @@
+# Baseline: reglas por defecto de gitleaks más el token de bot de Telegram.
+#
+# Las reglas de topología de homelab-ai-platform (IPs privadas y rutas
+# absolutas /Volumes y /Users) no están todavía: el árbol actual las rompe
+# (rutas de la máquina en specs/ y src/, y algunas IPs de la red de casa en
+# BITACORA.md, BRIEFING.md, specs/ y tests/). Se añaden cuando eso se limpie,
+# para que el escáner no nazca en rojo y se acabe ignorando.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "telegram-bot-token"
+description = "Telegram bot token"
+regex = '''[0-9]{8,10}:AA[A-Za-z0-9_-]{33}'''
+tags = ["telegram", "token"]
+
+[allowlist]
+# gitleaks --no-git NO respeta .gitignore: recorre el árbol entero. Sin estas
+# exclusiones un entorno virtual o la configuración local del asistente dan
+# falsos positivos en cada ejecución local.
+paths = [
+  '''\.gitleaks\.toml$''',
+  '''(^|/)\.venv/''',
+  '''(^|/)venv/''',
+  '''(^|/)__pycache__/''',
+  '''(^|/)\.claude/''',
+  '''(^|/)\.git/''',
+]
