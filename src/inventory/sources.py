@@ -332,6 +332,12 @@ ENTIDAD_HA_SUFIJOS_SIN_ESTADO_DE_REPOSO = ("_review_status", "_move_to_preset", 
 # tienen un estado esperado propio, igual que las sesiones de Jellyfin.
 ENTIDAD_HA_PLATAFORMAS_VIGILADAS_POR_PADRE = {"mypyllant"}
 
+# 2026-12-14 (#300): dispositivos ESPHome cuya salud vigila un check padre de
+# ha_monitor.py (que el aparato responda). Sus medidas (corrientes, tensiones,
+# minutos sin respuesta, último corte) no tienen un estado esperado propio:
+# si el aparato cae, avisa el padre. Por prefijo de entity_id (sin dominio).
+ENTIDAD_HA_PREFIJOS_VIGILADOS_POR_PADRE = ("datacenter_cuidador_de_las_pi_",)
+
 # 2026-11-07: ayudantes calculados a partir de otra entidad que ya está
 # vigilada — no tienen salud propia: si falla su origen, avisa el origen.
 ENTIDAD_HA_DERIVADAS = {

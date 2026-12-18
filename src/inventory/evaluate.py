@@ -39,6 +39,7 @@ from .sources import (
     ENTIDAD_HA_SUFIJOS_SIN_ESTADO_DE_REPOSO,
     ENTIDAD_HA_PENDIENTE_CONFIRMAR,
     ENTIDAD_HA_DERIVADAS,
+    ENTIDAD_HA_PREFIJOS_VIGILADOS_POR_PADRE,
     ENTIDAD_HA_PLATAFORMAS_VIGILADAS_POR_PADRE,
     RawComponente,
     entidad_ha_frigate,
@@ -164,6 +165,14 @@ def is_intentional(raw: RawComponente) -> bool:
         if raw.meta.get("platform") in ENTIDAD_HA_PLATAFORMAS_VIGILADAS_POR_PADRE:
             return True
         if c.nombre_actual in ENTIDAD_HA_DERIVADAS:
+            return True
+        # 2026-12-14 (#300): medidas de un aparato vigilado por su check padre
+        # (ver ENTIDAD_HA_PREFIJOS_VIGILADOS_POR_PADRE). Las entidades que sí
+        # están en ha_monitor.CHECKS se evalúan como siempre.
+        if (
+            c.nombre_actual.split(".", 1)[-1].startswith(ENTIDAD_HA_PREFIJOS_VIGILADOS_POR_PADRE)
+            and c.nombre_actual not in bridge.ha_monitor_checked_entities()
+        ):
             return True
         # 2026-08-10: "review_status" de Frigate no tiene valor de reposo
         # distinto de "unknown" — ver ENTIDAD_HA_FRIGATE_SIN_ESTADO_DE_REPOSO.
