@@ -338,6 +338,20 @@ ENTIDAD_HA_PLATAFORMAS_VIGILADAS_POR_PADRE = {"mypyllant"}
 # si el aparato cae, avisa el padre. Por prefijo de entity_id (sin dominio).
 ENTIDAD_HA_PREFIJOS_VIGILADOS_POR_PADRE = ("datacenter_cuidador_de_las_pi_",)
 
+# 2026-12-24: sensores de eventos ONVIF que creó tapo_control 7.4.0. Solo
+# cambian cuando la cámara detecta algo, y quedan «unavailable» con la
+# privacidad puesta o la cámara apagada: no tienen un estado esperado propio.
+# La salud de las cámaras la vigilan sus otras entidades. Por sufijo y
+# limitado a esa plataforma, para que valga para cualquier cámara nueva.
+ENTIDAD_HA_SUFIJOS_EVENTOS_ONVIF = (
+    "_cell_motion_detection",
+    "_tamper_detection",
+    "_intrusion",
+    "_line_detector_crossed",
+    "_person_detection",
+    "_tpsmart_event",
+)
+
 # 2026-11-07: ayudantes calculados a partir de otra entidad que ya está
 # vigilada — no tienen salud propia: si falla su origen, avisa el origen.
 ENTIDAD_HA_DERIVADAS = {
